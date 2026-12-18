@@ -48,7 +48,48 @@ c.save();c.translate(148,y);c.rotate(v*.00035);dot(-19,25,8,red);dot(19,25,8,red
 if(mode===1){for(let i=0;i<80;i++)dot((i*177+20000-t*65)%825,i*79%460,i%3+1,'#da9cc7');for(let o of obj)for(let s of [-1,1]){let edge=o.y+101*s;box(o.x-26,edge,52,s*460,'#bd6ad5');dot(o.x,edge+s*23,29,'#e698da');dot(o.x-5,edge+s*20,9,'#984da5')}poly(yellow,135,y-9,92+Math.sin(t*56)*9,y,135,y+9);dot(148,y,24,cream);dot(150,y,20,ink);dot(151,y+2,15,'#68e8a7');for(let x of [144,160]){dot(x,y-7,7,'#68e8a7');dot(x+2,y-7,4,ink)}box(145,y+5,16,3,ink)}
 if(mode===2){for(let k=0;k<2;k++){let x=235+330*k;box(x-153,0,306,460,flash>0&&k===side?'#ff7339':ink);dot(x,350,55,k?red:'#3787ff');txt(k?'→':'←',x,368,52)}box(0,347,800,6,yellow);for(let o of obj){dot(235+330*o.k,o.y,34,cream);dot(235+330*o.k,o.y,23,o.k?red:'#3787ff')}txt('Lives  '+(3-miss),400,441,24)}
 if(phase!=='go'){box(0,0,800,460,'#09092199');txt(phase==='ready'?'READY?':phase==='won'?'STAGE CLEAR!':'TRY AGAIN',400,212,68,yellow);txt(phase==='ready'?'Tap to start':'Score '+n+'  /  '+goal+'     •     Tap to replay',400,268,30)}}
-</script></html>
+</script><style>
+#air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;max-height:none}.cover{transition:opacity .42s}.cover.on{animation:swipe .64s cubic-bezier(.15,.8,.2,1)}@keyframes swipe{from{clip-path:polygon(0 0,15% 0,0 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+.in{animation:none}.in h1 span{animation:snap .52s .08s cubic-bezier(.2,.8,.24,1.12) both}.in h1{animation:titlein .5s cubic-bezier(.2,.82,.22,1.1) both}.in p,.in .tag,.in .play{animation:enter .42s .17s both}@keyframes snap{from{translate:-35% 0;opacity:0}}@keyframes titlein{from{translate:-55% 0;opacity:0;rotate:-6deg}}.brand i{transition:.26s}.brand:hover i{transform:rotate(-12deg) translateY(-4px)}.card img{transition:transform .65s cubic-bezier(.17,.8,.25,1)}.card:hover img{transform:scale(1.05)}.card .round{transition:.3s}.card:hover .round{transform:rotate(45deg);background:#1937da}.waiting{opacity:0;translate:0 40px}.arrive{animation:up .65s var(--lag,0s) cubic-bezier(.16,.88,.25,1) both}@keyframes up{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}dialog[open]{animation:open .26s ease-out}@keyframes open{from{opacity:0;transform:translateY(25px) scale(.96)}}.controls{align-items:center}.controls .pause{font-size:17px;width:40px;height:40px;margin-left:5px}.paused *{animation-play-state:paused!important}.paused .intro *{opacity:1!important;animation:none!important}.paused .cover.on{animation:none!important}.paused .arrive{animation:none!important}
+@media(max-width:760px){.controls .pause{position:absolute;bottom:calc(100% + 15px);right:0;width:35px;height:35px}}
+@media(prefers-reduced-motion:reduce){.waiting{opacity:1;translate:none}.pause{display:none}}
+</style>
+<script>
+(()=>{
+const hero=$('#hero'),air=document.createElement('canvas'),ctx=air.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.createElement('button');
+air.id='air';air.setAttribute('aria-hidden','true');hero.append(air);toggle.className='pause';toggle.textContent='Ⅱ';toggle.setAttribute('aria-label','Pause motion');$('.controls').append(toggle);
+let W,H,active=true,paused=false,clock=0,prev=0,raf=0,X=0,Y=0,px=0,py=0;
+function resize(){W=hero.clientWidth;H=hero.clientHeight;let r=Math.min(1.6,devicePixelRatio);air.width=W*r;air.height=H*r;ctx.setTransform(r,0,0,r,0,0)}
+new ResizeObserver(resize).observe(hero);resize();
+hero.onpointermove=e=>{let b=hero.getBoundingClientRect();X=(e.clientX-b.left)/W-.5;Y=(e.clientY-b.top)/H-.5};hero.onpointerleave=()=>X=Y=0;
+function shape(color,p){ctx.fillStyle=color;ctx.beginPath();for(let i=0;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill()}
+function sparkle(x,y,r,col){shape(col,[x,y-r,x+r*.18,y-r*.16,x+r*.7,y,x+r*.18,y+r*.16,x,y+r,x-r*.18,y+r*.16,x-r*.7,y,x-r*.18,y-r*.16])}
+const rand=i=>Math.abs(Math.sin(i*284.58+78)*3869)%1;
+function render(ms){raf=0;if(!active||paused||reduce.matches||document.hidden)return;let dt=Math.min(.05,(ms-prev)/1000);prev=ms;clock+=dt;px+=(X-px)*dt*5;py+=(Y-py)*dt*5;let t=clock,m=W<761,s=Math.min(W/1000,1.6),h=m?H*.65:H;
+ctx.clearRect(0,0,W,H);
+for(let i=0;i<36;i++){let k=rand(i),q=rand(i+131),age=(t*(.33+k*.55)+q)%1,x=W*(1.17-age*1.41)+px*42*k,y=h*(rand(i+35)*1.12-.06)+py*35*k;
+ctx.globalAlpha=(m?1:x<W*.32?.27:1)*(.38+.55*k)*Math.sin(Math.PI*age);
+if(idx===0){
+let l=(30+q*190)*Math.max(.65,s);y+=.19*(W*.55-x);if(y<h*.23||y>h*.68||x<W*.24||x>W*.87)shape(i%4===0?'#ffcd37':'#fff9e3',[x,y,x+l,y-l*.19,x+l*.23,y-l*.043+1+3*k]);
+let a=(t*(.8+q)+k)%1;ctx.globalAlpha=(1-a)*.96;let u=W*(m?.27:.4)+a*W*(.18+q*.5),v=h*(.96-.3*a*rand(i+5)) + a*a*80;shape(i%2?'#ff813a':'#ffe448',[u,v,u+6+22*q,v-9*q,u+4,v+3])
+}else if(idx===1){
+let u=W-x,v=y+Math.sin(k*44+t)*22;
+sparkle(u,v,3+Math.pow(.5+.5*Math.sin(t*4+i),4)*17,'#fff8c7');
+if(i%6===0){ctx.save();ctx.translate(u,h*(.05+k*.8)+45*Math.sin(t+k));ctx.rotate(t*.8+i);ctx.scale(.5+k,.5+k);shape('#170c32',[-16,4,-9,-14,8,-17,20,2,6,16,-11,11]);shape('#f187b1',[-16,4,-9,-14,8,-17,-3,-5]);ctx.restore()}
+}else if(i<14){
+let a=(t*1.45+(i%2)*.5)%1,ang=-Math.PI*.93+(i%7)*.43,xx=(i%2?.83:.44)*W,yy=h*.87;ctx.globalAlpha=.88*(1-a);ctx.save();ctx.translate(xx,yy);ctx.rotate(ang);let r=h*(.11+.28*a);shape(i%3?'#fff5cf':'#ffdc2f',[r,-4,r+60*k+10,0,r,4,r-18,0]);ctx.restore()
+}}
+ctx.globalAlpha=1;
+if(idx===0){let a=t%3.6;if(a<.68){let z=a/.68;ctx.globalAlpha=Math.sin(z*Math.PI);sparkle(W*(.42+.2*z),h*(.143-.139*z),21,'#fffbe0')}}
+ctx.globalAlpha=1;raf=requestAnimationFrame(render)}
+function start(){if(!raf&&!paused&&active&&!reduce.matches&&!document.hidden)raf=requestAnimationFrame(render)}
+new IntersectionObserver(es=>{active=es[0].isIntersecting;start()}).observe(hero);document.addEventListener('visibilitychange',start);reduce.onchange=()=>{ctx.clearRect(0,0,W,H);start()};
+toggle.onclick=()=>{paused=!paused;document.body.classList.toggle('paused',paused);toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'Resume motion':'Pause motion');if(paused)ctx.clearRect(0,0,W,H);start()};
+let observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('waiting','arrive');observer.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('#games h2,.card,#studio img,#studio div').forEach((el,i)=>{el.style.setProperty('--lag',(i%4)*.07+'s');el.classList.add('waiting');observer.observe(el)});start()
+})();
+</script>
+</html>
 
 <!--Copyright © 2010 by Dharma Type.
 
