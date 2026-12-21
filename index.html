@@ -73,15 +73,15 @@ if(phase!=='go'){box(0,0,800,460,'#09092199');txt(phase==='ready'?'READY?':phase
 const hero=$('#hero'),air=document.createElement('canvas'),ctx=air.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.createElement('button');
 air.id='air';air.setAttribute('aria-hidden','true');hero.append(air);toggle.className='pause';toggle.innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>';toggle.setAttribute('aria-label','Pause motion');$('.controls').append(toggle);
 let W,H,active=true,paused=false,clock=0,prev=0,raf=0,X=0,Y=0,px=0,py=0;
-function resize(){W=hero.clientWidth;H=hero.clientHeight;let r=Math.min(1.6,devicePixelRatio);air.width=W*r;air.height=H*r;ctx.setTransform(r,0,0,r,0,0)}
+function resize(){W=hero.clientWidth;H=hero.clientHeight;let r=Math.min(W<761?1.15:1.6,devicePixelRatio);air.width=W*r;air.height=H*r;ctx.setTransform(r,0,0,r,0,0)}
 new ResizeObserver(resize).observe(hero);resize();
-hero.onpointermove=e=>{let b=hero.getBoundingClientRect();X=(e.clientX-b.left)/W-.5;Y=(e.clientY-b.top)/H-.5};hero.onpointerleave=()=>X=Y=0;
+hero.onpointermove=e=>{if(e.pointerType==="touch")return;let b=hero.getBoundingClientRect();X=(e.clientX-b.left)/W-.5;Y=(e.clientY-b.top)/H-.5};hero.onpointerleave=()=>X=Y=0;
 function shape(color,p){ctx.fillStyle=color;ctx.beginPath();for(let i=0;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill()}
 function sparkle(x,y,r,col){shape(col,[x,y-r,x+r*.18,y-r*.16,x+r*.7,y,x+r*.18,y+r*.16,x,y+r,x-r*.18,y+r*.16,x-r*.7,y,x-r*.18,y-r*.16])}
 const rand=i=>Math.abs(Math.sin(i*284.58+78)*3869)%1;
-function render(ms){raf=0;if(!active||paused||reduce.matches||document.hidden)return;let dt=Math.min(.05,(ms-prev)/1000);prev=ms;clock+=dt;px+=(X-px)*dt*5;py+=(Y-py)*dt*5;let t=clock,m=W<761,s=Math.min(W/1000,1.6),h=m?H*.65:H;
+function render(ms){raf=0;if(!active||paused||reduce.matches||document.hidden)return;if(W<761&&ms-prev<31){raf=requestAnimationFrame(render);return}let dt=Math.min(.05,(ms-prev)/1000);prev=ms;clock+=dt;px+=(X-px)*dt*5;py+=(Y-py)*dt*5;let t=clock,m=W<761,s=Math.min(W/1000,1.6),h=m?H*.65:H;
 ctx.clearRect(0,0,W,H);
-for(let i=0;i<36;i++){let k=rand(i),q=rand(i+131),age=(t*(.33+k*.55)+q)%1,x=W*(1.17-age*1.41)+px*42*k,y=h*(rand(i+35)*1.12-.06)+py*35*k;
+for(let i=0;i<(m?20:36);i++){let k=rand(i),q=rand(i+131),age=(t*(.33+k*.55)+q)%1,x=W*(1.17-age*1.41)+px*42*k,y=h*(rand(i+35)*1.12-.06)+py*35*k;
 ctx.globalAlpha=(m?1:x<W*.32?.27:1)*(.38+.55*k)*Math.sin(Math.PI*age);
 if(idx===0){
 let l=(30+q*190)*Math.max(.65,s);y+=.19*(W*.55-x);if(y<h*.23||y>h*.68||x<W*.24||x>W*.87)shape(i%4===0?'#ffcd37':'#fff9e3',[x,y,x+l,y-l*.19,x+l*.23,y-l*.043+1+3*k]);
